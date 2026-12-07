@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4fc3f7">
+  <meta name="description" content="宝宝巴士乐园 - 为小朋友设计的快乐启蒙小游戏，寓教于乐，边玩边学！">
+  <title>宝宝巴士乐园 · 快乐启蒙小游戏</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 背景装饰 -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="sun"></div>
+    <div class="hill hill-1"></div>
+    <div class="hill hill-2"></div>
+  </div>
+
+  <div id="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <button class="brand" id="homeBtn" aria-label="返回首页">
+        <span class="brand-icon">🚌</span>
+        <span class="brand-text">宝宝巴士乐园</span>
+      </button>
+      <div class="star-counter" title="已获得的星星">
+        <span class="star-icon">⭐</span>
+        <span id="starCount">0</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- 首页 -->
+      <section id="home" class="screen active">
+        <div class="hero">
+          <div class="hero-bus">🚌</div>
+          <h1>欢迎来到宝宝巴士乐园！</h1>
+          <p>选一个小游戏，开开心心玩起来吧～</p>
+        </div>
+
+        <div class="game-grid">
+          <button class="game-card card-pink" data-game="memory">
+            <div class="card-emoji">🃏</div>
+            <div class="card-info">
+              <h2>记忆翻牌</h2>
+              <p>翻开卡片，找到一样的伙伴</p>
+            </div>
+            <div class="card-go">出发 →</div>
+          </button>
+
+          <button class="game-card card-blue" data-game="numbers">
+            <div class="card-emoji">🔢</div>
+            <div class="card-info">
+              <h2>数字泡泡</h2>
+              <p>戳破正确数字的泡泡</p>
+            </div>
+            <div class="card-go">出发 →</div>
+          </button>
+
+          <button class="game-card card-green" data-game="colors">
+            <div class="card-emoji">🎨</div>
+            <div class="card-info">
+              <h2>颜色配对</h2>
+              <p>找到一样颜色的小气球</p>
+            </div>
+            <div class="card-go">出发 →</div>
+          </button>
+
+          <button class="game-card card-purple" data-game="shapes">
+            <div class="card-emoji">🔺</div>
+            <div class="card-info">
+              <h2>形状分类</h2>
+              <p>把形状宝宝送回自己的家</p>
+            </div>
+            <div class="card-go">出发 →</div>
+          </button>
+        </div>
+
+        <div class="tip-bar">
+          <span>💡</span>
+          <span>小贴士：玩游戏可以收集星星，快来挑战吧！</span>
+        </div>
+      </section>
+
+      <!-- 游戏1：记忆翻牌 -->
+      <section id="game-memory" class="screen game-screen">
+        <div class="game-header">
+          <button class="back-btn" data-back>← 返回</button>
+          <h2>🃏 记忆翻牌</h2>
+          <div class="game-stats"><span>步数 <b id="memoryMoves">0</b></span></div>
+        </div>
+        <p class="game-hint">翻开两张卡片，找到一对好朋友！</p>
+        <div class="memory-board" id="memoryBoard"></div>
+        <div class="game-actions">
+          <button class="btn btn-refresh" id="memoryRestart">🔄 再玩一次</button>
+        </div>
+      </section>
+
+      <!-- 游戏2：数字泡泡 -->
+      <section id="game-numbers" class="screen game-screen">
+        <div class="game-header">
+          <button class="back-btn" data-back>← 返回</button>
+          <h2>🔢 数字泡泡</h2>
+          <div class="game-stats"><span>得分 <b id="numberScore">0</b></span></div>
+        </div>
+        <p class="game-hint">快找到数字 <b id="targetNumber" class="highlight">3</b> 的泡泡，戳破它！</p>
+        <div class="bubble-area" id="bubbleArea"></div>
+        <div class="progress-track"><div class="progress-fill" id="numberProgress"></div></div>
+      </section>
+
+      <!-- 游戏3：颜色配对 -->
+      <section id="game-colors" class="screen game-screen">
+        <div class="game-header">
+          <button class="back-btn" data-back>← 返回</button>
+          <h2>🎨 颜色配对</h2>
+          <div class="game-stats"><span>得分 <b id="colorScore">0</b></span></div>
+        </div>
+        <p class="game-hint">看一看，哪一个气球是 <b id="targetColorName" class="highlight">红色</b> 的？</p>
+        <div class="color-target" id="colorTarget"></div>
+        <div class="color-options" id="colorOptions"></div>
+      </section>
+
+      <!-- 游戏4：形状分类 -->
+      <section id="game-shapes" class="screen game-screen">
+        <div class="game-header">
+          <button class="back-btn" data-back>← 返回</button>
+          <h2>🔺 形状分类</h2>
+          <div class="game-stats"><span>已送回 <b id="shapeScore">0</b>/6</span></div>
+        </div>
+        <p class="game-hint">拖动形状，或者先点形状再点它的小房子～</p>
+        <div class="shape-shapes" id="shapeShapes"></div>
+        <div class="shape-houses" id="shapeHouses"></div>
+        <div class="game-actions">
+          <button class="btn btn-refresh" id="shapeRestart">🔄 再玩一次</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>宝宝巴士乐园 · 陪伴宝贝快乐成长 🌈</p>
+      <p class="footer-small">所有游戏仅供娱乐启蒙，请在家长陪同下使用</p>
+    </footer>
+  </div>
+
+  <!-- 通关弹窗 -->
+  <div class="modal-overlay" id="winModal">
+    <div class="modal-box">
+      <div class="modal-emoji">🎉</div>
+      <h2 id="winTitle">太棒啦！</h2>
+      <p id="winText">你完成游戏了！</p>
+      <div class="win-stars" id="winStars">⭐⭐⭐</div>
+      <button class="btn btn-primary" id="winAgain">再玩一次</button>
+      <button class="btn btn-secondary" id="winHome">回到首页</button>
+    </div>
+  </div>
+
+  <!-- 彩纸动画层 -->
+  <div id="confettiLayer" aria-hidden="true"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/games/memory.js"></script>
+  <script src="js/games/numbers.js"></script>
+  <script src="js/games/colors.js"></script>
+  <script src="js/games/shapes.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
